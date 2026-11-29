@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 
 type NodePoint = {
   x: number;
@@ -15,6 +16,7 @@ const MOUSE_DISTANCE = 180;
 export default function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -54,9 +56,15 @@ export default function NeuralBackground() {
       context.clearRect(0, 0, width, height);
 
       const gradient = context.createLinearGradient(0, 0, width, height);
-      gradient.addColorStop(0, 'rgba(239, 246, 255, 0.95)');
-      gradient.addColorStop(0.5, 'rgba(248, 250, 252, 0.92)');
-      gradient.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+      if (theme === 'dark') {
+        gradient.addColorStop(0, 'rgba(2, 6, 23, 0.98)');
+        gradient.addColorStop(0.5, 'rgba(15, 23, 42, 0.96)');
+        gradient.addColorStop(1, 'rgba(17, 24, 39, 0.98)');
+      } else {
+        gradient.addColorStop(0, 'rgba(239, 246, 255, 0.95)');
+        gradient.addColorStop(0.5, 'rgba(248, 250, 252, 0.92)');
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+      }
       context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
 
@@ -91,7 +99,9 @@ export default function NeuralBackground() {
 
           if (distance < CONNECTION_DISTANCE) {
             const opacity = 1 - distance / CONNECTION_DISTANCE;
-            context.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.22})`;
+            context.strokeStyle = theme === 'dark'
+              ? `rgba(56, 189, 248, ${opacity * 0.28})`
+              : `rgba(37, 99, 235, ${opacity * 0.22})`;
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(first.x, first.y);
@@ -106,8 +116,10 @@ export default function NeuralBackground() {
         const glow = Math.max(0, 1 - distanceToMouse / MOUSE_DISTANCE);
 
         context.beginPath();
-        context.fillStyle = `rgba(14, 116, 144, ${0.45 + glow * 0.35})`;
-        context.shadowColor = 'rgba(14, 165, 233, 0.55)';
+        context.fillStyle = theme === 'dark'
+          ? `rgba(125, 211, 252, ${0.5 + glow * 0.35})`
+          : `rgba(14, 116, 144, ${0.45 + glow * 0.35})`;
+        context.shadowColor = theme === 'dark' ? 'rgba(56, 189, 248, 0.7)' : 'rgba(14, 165, 233, 0.55)';
         context.shadowBlur = 8 + glow * 14;
         context.arc(node.x, node.y, node.radius + glow * 1.8, 0, Math.PI * 2);
         context.fill();
@@ -142,7 +154,7 @@ export default function NeuralBackground() {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

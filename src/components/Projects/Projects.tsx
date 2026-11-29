@@ -5,19 +5,19 @@ export default function Projects() {
   const { t } = useLanguage();
 
   return (
-    <section id="projects" className="pt-20 py-16 sm:py-20 lg:py-24 bg-white px-4 sm:px-6 lg:px-8 animate-fade-in-up">
+    <section id="projects" className="pt-20 py-16 sm:py-20 lg:py-24 bg-white dark:bg-gray-950 px-4 sm:px-6 lg:px-8 animate-fade-in-up transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-8 text-center">
+        <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-8 text-center">
           {t('My Projects', 'Мої проєкти')}
         </h2>
-        <p className="text-lg text-gray-600 text-center mb-12 max-w-3xl mx-auto">
+        <p className="text-lg text-gray-600 dark:text-gray-300 text-center mb-12 max-w-3xl mx-auto">
           {t('Welcome to my web development portfolio! Explore a collection of my projects showcasing my expertise in frontend development. Here, you\'ll find a variety of web applications built with modern development tools.', 'Запрошую до мого портфоліо! Ознайомтеся з колекцією проєктів, що демонструють мої навички у фронтенд-розробці. Тут ви знайдете різноманітні веб-застосунки, створені за допомогою сучасних інструментів.')}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 border border-gray-200 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-950/30 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 border border-gray-200 dark:border-gray-700 flex flex-col"
             >
               <a
                 href={project.link}
@@ -32,17 +32,17 @@ export default function Projects() {
                 />
               </a>
               <div className="p-6 flex flex-col grow">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                   {project.title}
                 </h3>
-                <p className="text-gray-600 mb-4 grow">
+                <p className="text-gray-600 dark:text-gray-300 mb-4 grow">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-block bg-linkedin-100 text-linkedin-700 text-xs font-semibold px-3 py-1 rounded-full hover:bg-linkedin-200 transition-colors"
+                      className="inline-block bg-linkedin-100 dark:bg-linkedin-700 text-linkedin-700 dark:text-blue-50 text-xs font-semibold px-3 py-1 rounded-full hover:bg-linkedin-200 dark:hover:bg-linkedin-600 transition-colors"
                     >
                       {tag}
                     </span>

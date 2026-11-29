@@ -8,19 +8,22 @@ import Header from './components/Header/Header'
 import BackToTop from './components/BackToTop/BackToTop'
 import Footer from './components/Footer/Footer'
 import { LanguageProvider } from './context/LanguageContext'
+import { ThemeProvider } from './context/ThemeContext'
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <Header />
-      <Hero />
-      <About />
-      <Skills />
-      <Services />
-      <Projects />
-      <Contact />
-      <Footer />
-      <BackToTop />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <Header />
+        <Hero />
+        <About />
+        <Skills />
+        <Services />
+        <Projects />
+        <Contact />
+        <Footer />
+        <BackToTop />
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }

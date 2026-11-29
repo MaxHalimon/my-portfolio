@@ -4,12 +4,12 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="pt-20 py-16 sm:py-20 lg:py-24 bg-white px-4 sm:px-6 lg:px-8 animate-fade-in-up">
+    <section id="about" className="pt-20 py-16 sm:py-20 lg:py-24 bg-white dark:bg-gray-950 px-4 sm:px-6 lg:px-8 animate-fade-in-up transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-8 text-center">
+        <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-8 text-center">
           {t('About Me', 'Про мене')}
         </h2>
-        <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+        <div className="space-y-6 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
           <p className="animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             {t(
               'With experience working with React, Tailwind CSS, Redux Toolkit, Material UI, JavaScript, HTML, and CSS. I enjoy working in a team, learning new things, and using modern technologies to develop my skills. I\'m passionate about creating beautiful, functional, and user-friendly websites, and I specialize in developing responsive, interactive web applications using modern technologies.',

@@ -55,22 +55,22 @@ await emailjs.send(
 };
 
   return (
-    <section id="contact" className="pt-20 py-20 bg-white animate-fade-in-up">
+    <section id="contact" className="pt-20 py-20 bg-white dark:bg-gray-950 animate-fade-in-up transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">{t('Contact me', 'Контакти')}</h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">{t('Contact me', 'Контакти')}</h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
             {t("I'm open to exciting projects and collaborations — feel free to reach out!", 'Я відкритий до цікавих проєктів та співпраці — запрошую до контакту!')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <div className="bg-gray-50 p-8 rounded-lg">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">{t('Send a Message', 'Відправити повідомлення')}</h3>
+          <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg">
+            <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">{t('Send a Message', 'Відправити повідомлення')}</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                   {t('Name', "Ім'я")}
                 </label>
                 <input
@@ -80,13 +80,13 @@ await emailjs.send(
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                  placeholder={t('Your name', "Ваше ім'я")} 
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400"
+                  placeholder="Your name"
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t('Email', 'Email')}
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                  Email
                 </label>
                 <input
                   type="email"
@@ -95,13 +95,13 @@ await emailjs.send(
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                  placeholder={t('Enter Email', 'Введіть Email')} 
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400"
+                  placeholder="your.email@example.com"
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t('Message', 'Повідомлення')} 
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                  Message
                 </label>
                 <textarea
                   id="message"
@@ -110,8 +110,8 @@ await emailjs.send(
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none bg-white text-gray-900"
-                  placeholder={t('Your message...', 'Ваше повідомлення...')} 
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400"
+                  placeholder="Your message..."
                 />
               </div>
               <button
@@ -136,20 +136,20 @@ await emailjs.send(
           {/* Contact Info */}
           <div className="flex flex-col justify-center">
             <div className="mb-8">
-              <h3 className="text-2xl font-semibold text-gray-900 mb-4">{t('Get in Touch', "Зв'язатися")}</h3>
-              <p className="text-gray-600 mb-6">
+              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">{t('Get in Touch', "Зв'язатися")}</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">
                 {t("I'm always interested in new opportunities and exciting projects. Let's discuss how we can work together!", 'Я завжди відкритий до нових можливостей і цікавих проєктів. Давайте обговоримо, як ми можемо працювати разом!')}
               </p>
             </div>
 
             <div className="space-y-4 mb-8">
               <div className="flex items-center">
-                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950 rounded-full flex items-center justify-center mr-4">
                   <FaEnvelope className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900">Email</p>
-                  <a href="mailto:halimon.dev@gmail.com" className="text-linkedin-700 hover:text-linkedin-600">
+                  <p className="font-medium text-gray-900 dark:text-white">Email</p>
+                  <a href="mailto:halimon.dev@gmail.com" className="text-linkedin-700 dark:text-blue-300 hover:text-linkedin-600 dark:hover:text-blue-200">
                     halimon.dev@gmail.com
                   </a>
                 </div>
