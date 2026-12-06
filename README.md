@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-A modern, responsive personal portfolio website built with **React**, **TypeScript**, and **Tailwind CSS**. 
+A modern, responsive personal portfolio website built with **React**, **TypeScript**, and **Tailwind CSS**.
 
 🌐 **Live Demo:** [maxhalimon.vercel.app](https://vercel.app)
 
@@ -32,22 +32,12 @@ src/
 
 ---
 
-## 🚀 Getting Started
+## 📬 Contact
 
-1. **Clone & Install:**
-   ```bash
-   git clone https://github.com
-   cd my-portfolio
-   npm install
-   ```
+Feel free to reach out via the contact form on my [website](https://vercel.app) or connect with me directly:
 
-2. **Run Development Server:**
-   ```bash
-   npm run dev
-   ```
+- **LinkedIn:** [linkedin.com/in/max-halimon](https://www.linkedin.com/in/max-halimon/)
+- **Telegram:** [@maxhalimon](https://t.me)
+- **Email:** [halimon.dev@gmail.com](mailto:halimon.dev@gmail.com)
 
----
-
-## 📄 License
-
-Available under the [MIT License](LICENSE). Built by **Max Halimon**.
+Built by **Max Halimon**.
