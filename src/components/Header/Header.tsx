@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import favicon from '../../assets/img/favicon.png';
@@ -70,18 +70,18 @@ export default function Header() {
 
             <button
               onClick={toggleTheme}
-              className="theme-toggle flex h-10 w-10 items-center justify-center rounded-md transition-all duration-300 hover:scale-105 btn-no-border"
+              className="h-10 px-3 py-2 bg-linkedin-500 text-white rounded-md font-medium hover:bg-linkedin-600 transition-all duration-300 hover:scale-105 btn-no-border"
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
             >
-              <span className="text-xl leading-none" aria-hidden="true">
-                {theme === 'dark' ? '☀' : '☾'}
-              </span>
+              {theme === 'dark'
+                ? <FaSun className="h-5 w-5 text-yellow-300" aria-hidden="true" />
+                : <FaMoon className="h-5 w-5 text-yellow-300" aria-hidden="true" />}
             </button>
 
             <button
               onClick={() => setLanguage(language === 'en' ? 'uk' : 'en')}
-              className="px-3 py-2 bg-linkedin-500 text-white rounded-md font-medium hover:bg-linkedin-600 transition-all duration-300 hover:scale-105 btn-no-border"
+              className="h-10 px-3 py-2 bg-linkedin-500 text-white rounded-md font-medium hover:bg-linkedin-600 transition-all duration-300 hover:scale-105 btn-no-border"
               aria-label="Toggle language"
             >
               {language === 'en' ? 'UKR' : 'ENG'}

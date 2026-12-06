@@ -172,20 +172,3 @@ button:focus, input:focus, textarea:focus, select:focus {
   box-shadow: none;
 }
 
-.theme-toggle {
-  background-color: #e5e7eb;
-  color: #111827;
-}
-
-.theme-toggle:hover {
-  background-color: #d1d5db;
-}
-
-.dark .theme-toggle {
-  background-color: #1f2937;
-  color: #fde047;
-}
-
-.dark .theme-toggle:hover {
-  background-color: #374151;
-}
