@@ -64,7 +64,7 @@ export const projects: Project[] = [
     description: 'Design and implementation of online-store website.',
     image: img6,
     tags: ['Shopify', 'Liquid', 'Design', 'Branding'],
-    link: 'https://waggery.store/',
-    github: 'https://waggery.store/'
+    link: 'https://maxhalimon.github.io/Waggery/',
+    github: 'https://github.com/MaxHalimon/Waggery'
   }
 ];
